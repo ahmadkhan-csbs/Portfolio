@@ -1475,12 +1475,21 @@
                     const repos = await reposRes.json();
                     const strip = document.getElementById('live-repo-strip');
                     if (strip && Array.isArray(repos)) {
-                        strip.innerHTML = repos.map(r => `
-                            <a href="${r.html_url}" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 hover:border-[var(--accent-color)] transition block">
-                                <div class="font-bold text-white truncate">${r.name}</div>
-                                <div class="text-[11px] text-slate-400 truncate mt-1">${r.description || 'Active repository by ahmadkhan-csbs'}</div>
-                            </a>
-                        `).join('');
+                        strip.replaceChildren(...repos.map(repo => {
+                            const link = document.createElement('a');
+                            link.href = repo.html_url;
+                            link.target = '_blank';
+                            link.rel = 'noopener noreferrer';
+                            link.className = 'p-3 rounded-xl bg-slate-950/90 border border-slate-800 hover:border-[var(--accent-color)] transition block';
+                            const name = document.createElement('div');
+                            name.className = 'font-bold text-white truncate';
+                            name.textContent = repo.name;
+                            const description = document.createElement('div');
+                            description.className = 'text-[11px] text-slate-400 truncate mt-1';
+                            description.textContent = repo.description || 'Active repository by ahmadkhan-csbs';
+                            link.append(name, description);
+                            return link;
+                        }));
                     }
                 }
             } catch (err) {}
