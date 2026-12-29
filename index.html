@@ -1350,12 +1350,20 @@
                 const saved = JSON.parse(localStorage.getItem('ahmad_guestbook_v1'));
                 if (Array.isArray(saved) && saved.length) entries = saved;
             } catch (e) {}
-            list.innerHTML = entries.map(item => `
-                <div class="glass-panel p-4 rounded-xl border border-white/10">
-                    <p class="text-xs font-mono accent-text font-bold">${item.name}</p>
-                    <p class="text-slate-300 text-xs mt-1">"${item.msg}"</p>
-                </div>
-            `).join('');
+            list.replaceChildren(...entries.filter(item =>
+                typeof item?.name === 'string' && typeof item.msg === 'string'
+            ).slice(0, 8).map(item => {
+                const card = document.createElement('div');
+                card.className = 'glass-panel p-4 rounded-xl border border-white/10';
+                const author = document.createElement('p');
+                author.className = 'text-xs font-mono accent-text font-bold';
+                author.textContent = item.name;
+                const message = document.createElement('p');
+                message.className = 'text-slate-300 text-xs mt-1';
+                message.textContent = '"' + item.msg + '"';
+                card.append(author, message);
+                return card;
+            }));
         }
 
         window.addGuestbookEntry = function(e) {
@@ -1363,20 +1371,29 @@
             const nameInput = document.getElementById('gb-name');
             const msgInput = document.getElementById('gb-msg');
             if (!nameInput || !msgInput) return;
+            const name = nameInput.value.trim();
+            const msg = msgInput.value.trim();
+            if (!name || !msg) {
+                window.showToast('Missing details', 'Please enter your name and message.');
+                return;
+            }
             let entries = defaultGuestbook.slice();
             try {
                 const saved = JSON.parse(localStorage.getItem('ahmad_guestbook_v1'));
                 if (Array.isArray(saved) && saved.length) entries = saved;
             } catch (err) {}
-            entries.unshift({ name: nameInput.value.trim(), msg: msgInput.value.trim() });
+            entries.unshift({ name, msg });
             try {
                 localStorage.setItem('ahmad_guestbook_v1', JSON.stringify(entries.slice(0, 8)));
-            } catch (err) {}
+            } catch (err) {
+                window.showToast('Could not save', 'Check browser storage and try again.');
+                return;
+            }
             nameInput.value = '';
             msgInput.value = '';
             loadGuestbook();
             window.playSound('success');
-            window.showToast('Guestbook Signed', 'Your message has been added to the ledger!');
+            window.showToast('Guestbook signed', 'Saved in this browser.');
         };
 
         window.handleRealContactSubmit = async function(e) {
