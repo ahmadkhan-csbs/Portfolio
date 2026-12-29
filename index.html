@@ -585,7 +585,7 @@
             <div class="text-center max-w-3xl mx-auto mb-12">
                 <span class="text-xs font-mono accent-text tracking-widest uppercase">[ SECTION_03 ]</span>
                 <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-2">Live GitHub Activity &amp; Sync</h2>
-                <p class="text-slate-400 mt-2 text-sm font-mono">Real-time live sync with <a href="https://github.com/ahmadkhan-csbs" target="_blank" rel="noopener noreferrer" class="accent-text underline">@ahmadkhan-csbs</a> via GitHub REST API.</p>
+                <p class="text-slate-400 mt-2 text-sm font-mono">Public repository and follower counts from <a href="https://github.com/ahmadkhan-csbs" target="_blank" rel="noopener noreferrer" class="accent-text underline">@ahmadkhan-csbs</a> via GitHub REST API.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
@@ -594,8 +594,8 @@
                         <i class="fa-solid fa-code-commit"></i>
                     </div>
                     <div>
-                        <h3 class="text-2xl font-extrabold text-white font-mono" id="gh-commits-count">120+</h3>
-                        <p class="text-xs text-slate-400 font-mono uppercase">Commits &amp; PRs in Past Year</p>
+                        <h3 class="text-2xl font-extrabold text-white font-mono" id="gh-commits-count"><a class="underline" href="https://github.com/ahmadkhan-csbs">GitHub</a></h3>
+                        <p class="text-xs text-slate-400 font-mono uppercase">View contribution history</p>
                     </div>
                 </div>
 
@@ -604,8 +604,8 @@
                         <i class="fa-solid fa-book-bookmark"></i>
                     </div>
                     <div>
-                        <h3 class="text-2xl font-extrabold text-white font-mono" id="gh-repos-count">19+ Public</h3>
-                        <p class="text-xs text-slate-400 font-mono uppercase">Repositories &amp; Deployments</p>
+                        <h3 class="text-2xl font-extrabold text-white font-mono" id="gh-repos-count">—</h3>
+                        <p class="text-xs text-slate-400 font-mono uppercase">Public repositories</p>
                     </div>
                 </div>
 
@@ -614,8 +614,8 @@
                         <i class="fa-solid fa-fire"></i>
                     </div>
                     <div>
-                        <h3 class="text-2xl font-extrabold text-white font-mono" id="gh-followers-count">Active Streak</h3>
-                        <p class="text-xs text-slate-400 font-mono uppercase">PYTHON • JS • REACT • TS</p>
+                        <h3 class="text-2xl font-extrabold text-white font-mono" id="gh-followers-count">—</h3>
+                        <p class="text-xs text-slate-400 font-mono uppercase">GitHub followers</p>
                     </div>
                 </div>
             </div>
@@ -623,7 +623,7 @@
             <!-- Horizontal 52-Week Matrix Grid -->
             <div class="glass-panel p-6 rounded-2xl border border-white/10">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <span class="text-xs font-mono text-slate-300">ahmadkhan-csbs contribution matrix (52 weeks live sync)</span>
+                    <span class="text-xs font-mono text-slate-300">Illustrative 52-week grid · <a class="underline" href="https://github.com/ahmadkhan-csbs">View actual contributions on GitHub</a></span>
                     <div class="flex items-center space-x-2 text-xs font-mono text-slate-400">
                         <span>Less</span>
                         <span class="w-3 h-3 rounded-sm bg-slate-800 inline-block"></span>
@@ -1451,7 +1451,7 @@
                     const weight = (i * 13 + (i % 7) * 5 + 3) % 16;
                     const shade = weight > 13 ? shades[3] : weight > 9 ? shades[2] : weight > 5 ? shades[1] : shades[0];
                     cell.className = `w-3 h-3 rounded-[3px] ${shade} transition-transform duration-150 hover:scale-150 cursor-pointer`;
-                    cell.title = `Week ${Math.floor(i / 7) + 1}, Day ${(i % 7) + 1} • Active Contributions`;
+                    cell.title = `Week ${Math.floor(i / 7) + 1}, Day ${(i % 7) + 1} • Sample cell`;
                     grid.appendChild(cell);
                 }
             }
@@ -1463,10 +1463,10 @@
                     const repoCountEl = document.getElementById('gh-repos-count');
                     const heroRepoEl = document.getElementById('hero-repo-count');
                     const followerEl = document.getElementById('gh-followers-count');
-                    if (repoCountEl && user.public_repos) repoCountEl.textContent = `${user.public_repos} Public`;
+                    if (repoCountEl && typeof user.public_repos === 'number') repoCountEl.textContent = `${user.public_repos} Public`;
                     if (heroRepoEl && user.public_repos) heroRepoEl.textContent = `${user.public_repos}+`;
                     if (followerEl && typeof user.followers === 'number') {
-                        followerEl.textContent = `${user.followers} Followers • Active`;
+                        followerEl.textContent = `${user.followers}`;
                     }
                 }
 
