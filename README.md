@@ -1,2 +1,27 @@
-# Portfolio
-🚀 Awwwards-level cyberpunk developer portfolio featuring AI integration, interactive 3D elements, real-time CLI terminal, and full-stack project showcases.
+# Ahmad Khan · Developer portfolio
+
+A browser-based portfolio for my web apps, AI projects and interactive graphics. Try the command palette to explore projects or open the terminal and type `projects`.
+
+[Open the demo](https://ahmad-portfolio-ten-psi.vercel.app/)
+
+[![Desktop view of the portfolio with project navigation and theme controls](docs/preview.jpg)](https://ahmad-portfolio-ten-psi.vercel.app/)
+
+## Explore
+
+- Press **Ctrl+K** or **⌘K** to jump to a section. Press **Escape** to close the palette.
+- Try the sorting visualizer or fly the drone through targets on the canvas.
+- Open the résumé to print it or save it as a PDF.
+
+## Run locally
+
+From the repository root, start a static server.
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open <http://127.0.0.1:8000/>. No build step is required.
+
+The HTML, styles and scripts live in [index.html](index.html). Internet access is needed for hosted libraries, fonts and GitHub data. The activity grid is illustrative. The repository list uses the public GitHub API.
+
+Guestbook entries stay in the current browser. The contact form sends messages through Formspree. If you fork this project, replace the form endpoint, account links and personal details before publishing.
