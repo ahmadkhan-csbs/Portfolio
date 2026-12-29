@@ -268,7 +268,7 @@
         <button onclick="setTheme('#10b981', 'rgba(16, 185, 129, 0.35)'); playSound('click')" class="w-6 h-6 rounded-full bg-[#10b981] hover:scale-110 transition shadow-lg" title="Matrix Green"></button>
         <button onclick="setTheme('#f59e0b', 'rgba(245, 158, 11, 0.35)'); playSound('click')" class="w-6 h-6 rounded-full bg-[#f59e0b] hover:scale-110 transition shadow-lg" title="Amber Gold"></button>
         <hr class="w-full border-slate-700/50 my-1">
-        <button onclick="toggleAudio()" id="audio-toggle-btn" class="w-8 h-8 rounded-xl glass-panel accent-text flex items-center justify-center text-xs hover:bg-[var(--accent-color)]/20 transition" title="Toggle Sound FX">
+        <button onclick="toggleAudio()" aria-label="Sound effects" aria-pressed="true" id="audio-toggle-btn" class="w-8 h-8 rounded-xl glass-panel accent-text flex items-center justify-center text-xs hover:bg-[var(--accent-color)]/20 transition" title="Toggle Sound FX">
             <i class="fa-solid fa-volume-high"></i>
         </button>
         <button onclick="toggleCommandPalette(); playSound('click')" class="w-8 h-8 rounded-xl glass-panel text-purple-400 flex items-center justify-center text-xs hover:bg-purple-500/20 transition" title="Open Command Palette (Ctrl+K)">
@@ -318,7 +318,7 @@
 
             <!-- Mobile & Tablet Hamburger Toggle -->
             <div class="flex xl:hidden items-center space-x-2">
-                <button onclick="toggleAudio()" id="mobile-audio-btn" class="w-8 h-8 rounded-xl glass-panel accent-text flex items-center justify-center text-xs">
+                <button onclick="toggleAudio()" aria-label="Sound effects" aria-pressed="true" id="mobile-audio-btn" class="w-8 h-8 rounded-xl glass-panel accent-text flex items-center justify-center text-xs">
                     <i class="fa-solid fa-volume-high"></i>
                 </button>
                 <button onclick="openResumeModal(); playSound('click')" class="px-2.5 py-1.5 rounded-xl glass-panel text-emerald-400 border border-emerald-500/40 font-mono text-xs font-bold">
@@ -1081,8 +1081,11 @@
                 : '<i class="fa-solid fa-volume-xmark text-red-400"></i>';
             const btn1 = document.getElementById('audio-toggle-btn');
             const btn2 = document.getElementById('mobile-audio-btn');
-            if (btn1) btn1.innerHTML = iconHtml;
-            if (btn2) btn2.innerHTML = iconHtml;
+            for (const button of [btn1, btn2]) {
+                if (!button) continue;
+                button.innerHTML = iconHtml;
+                button.setAttribute('aria-pressed', String(window.audioEnabled));
+            }
             if (window.audioEnabled) window.playSound('success');
             window.showToast('Audio Synthesizer', window.audioEnabled ? 'Cyberpunk SFX Enabled' : 'Audio Muted');
         };
