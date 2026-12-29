@@ -1235,6 +1235,8 @@
             let drone = { x: canvas.width / 2, y: canvas.height / 2 };
             let target = { x: Math.random() * (canvas.width - 40) + 20, y: Math.random() * (canvas.height - 40) + 20 };
             let score = 0;
+            const scoreEl = document.getElementById('drone-score');
+            if (scoreEl) scoreEl.textContent = '0';
 
             canvas.onmousemove = (e) => {
                 const rect = canvas.getBoundingClientRect();
@@ -1265,7 +1267,6 @@
                 const dist = Math.hypot(drone.x - target.x, drone.y - target.y);
                 if (dist < 20) {
                     score++;
-                    const scoreEl = document.getElementById('drone-score');
                     if (scoreEl) scoreEl.textContent = score;
                     window.playSound('success');
                     target.x = Math.random() * (canvas.width - 40) + 20;
@@ -1561,6 +1562,8 @@
                 e.preventDefault();
                 window.toggleCommandPalette();
             } else if (e.key === 'Escape') {
+                const droneModal = document.getElementById('drone-modal');
+                if (droneModal && !droneModal.classList.contains('hidden')) window.toggleDroneGame();
                 document.getElementById('cmd-modal')?.classList.add('hidden');
                 document.getElementById('terminal-modal')?.classList.add('hidden');
                 document.getElementById('resume-modal')?.classList.add('hidden');
