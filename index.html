@@ -324,7 +324,7 @@
                 <button onclick="openResumeModal(); playSound('click')" class="px-2.5 py-1.5 rounded-xl glass-panel text-emerald-400 border border-emerald-500/40 font-mono text-xs font-bold">
                     CV
                 </button>
-                <button id="menu-btn" class="accent-text focus:outline-none text-xl p-1">
+                <button id="menu-btn" aria-label="Navigation menu" aria-controls="mobile-menu" aria-expanded="false" class="accent-text focus:outline-none text-xl p-1">
                     <i class="fa-solid fa-bars-staggered"></i>
                 </button>
             </div>
@@ -1554,8 +1554,19 @@
             const menuBtn = document.getElementById('menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
             if (menuBtn && mobileMenu) {
-                menuBtn.addEventListener('click', () => {
-                    mobileMenu.classList.toggle('hidden');
+                const setMenuOpen = (open) => {
+                    mobileMenu.classList.toggle('hidden', !open);
+                    menuBtn.setAttribute('aria-expanded', String(open));
+                };
+                menuBtn.addEventListener('click', () => setMenuOpen(mobileMenu.classList.contains('hidden')));
+                mobileMenu.addEventListener('click', (event) => {
+                    if (event.target.closest('a')) setMenuOpen(false);
+                });
+                document.addEventListener('keydown', (event) => {
+                    if (event.key === 'Escape' && mobileMenu.getClientRects().length) {
+                        setMenuOpen(false);
+                        menuBtn.focus();
+                    }
                 });
             }
             generateSortBars();
