@@ -822,11 +822,11 @@
                     <div class="space-y-3 text-xs font-mono">
                         <div>
                             <div class="flex justify-between mb-1"><span>24h Rainfall Intensity (mm)</span><span id="rain-val" class="accent-text">145 mm</span></div>
-                            <input id="rain-slider" type="range" min="10" max="400" value="145" oninput="updateLandslideSim()" class="w-full accent-[var(--accent-color)]">
+                            <input id="rain-slider" aria-label="24-hour rainfall in millimetres" type="range" min="10" max="400" value="145" oninput="updateLandslideSim()" class="w-full accent-[var(--accent-color)]">
                         </div>
                         <div>
                             <div class="flex justify-between mb-1"><span>NASA SRTM Terrain Slope (°)</span><span id="slope-val" class="text-purple-400">38°</span></div>
-                            <input id="slope-slider" type="range" min="5" max="75" value="38" oninput="updateLandslideSim()" class="w-full accent-purple-500">
+                            <input id="slope-slider" aria-label="Terrain slope in degrees" type="range" min="5" max="75" value="38" oninput="updateLandslideSim()" class="w-full accent-purple-500">
                         </div>
                     </div>
                     <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-between">
@@ -852,8 +852,8 @@
 
             <div class="glass-panel p-6 rounded-2xl border border-white/10 mb-6">
                 <form id="guestbook-form" onsubmit="addGuestbookEntry(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                    <input id="gb-name" type="text" required placeholder="Your Name / Role" class="sm:col-span-4 px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-[var(--accent-color)] font-mono">
-                    <input id="gb-msg" type="text" required placeholder="Leave feedback or a message for Ahmad..." class="sm:col-span-6 px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-[var(--accent-color)] font-mono">
+                    <input id="gb-name" aria-label="Guestbook name or role" type="text" required placeholder="Your Name / Role" class="sm:col-span-4 px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-[var(--accent-color)] font-mono">
+                    <input id="gb-msg" aria-label="Guestbook message" type="text" required placeholder="Leave feedback or a message for Ahmad..." class="sm:col-span-6 px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-[var(--accent-color)] font-mono">
                     <button type="submit" class="sm:col-span-2 py-3 px-4 rounded-xl accent-bg text-black font-bold text-xs font-mono hover:opacity-90 transition">SIGN_LOG</button>
                 </form>
             </div>
@@ -908,10 +908,10 @@
 
                 <form id="real-contact-form" onsubmit="handleRealContactSubmit(event)" class="space-y-4">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <input id="contact-name" type="text" name="name" required placeholder="Your Name" class="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white font-mono focus:outline-none focus:border-[var(--accent-color)]">
-                        <input id="contact-email" type="email" name="email" required placeholder="Your Email Address" class="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white font-mono focus:outline-none focus:border-[var(--accent-color)]">
+                        <input id="contact-name" aria-label="Your name" type="text" name="name" required placeholder="Your Name" class="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white font-mono focus:outline-none focus:border-[var(--accent-color)]">
+                        <input id="contact-email" aria-label="Your email address" type="email" name="email" required placeholder="Your Email Address" class="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white font-mono focus:outline-none focus:border-[var(--accent-color)]">
                     </div>
-                    <textarea id="contact-msg" name="message" rows="4" required placeholder="Project brief, internship opportunity, or collaboration message..." class="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white font-mono focus:outline-none focus:border-[var(--accent-color)]"></textarea>
+                    <textarea id="contact-msg" aria-label="Project or inquiry details" name="message" rows="4" required placeholder="Project brief, internship opportunity, or collaboration message..." class="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white font-mono focus:outline-none focus:border-[var(--accent-color)]"></textarea>
                     
                     <div class="flex flex-wrap gap-3 justify-between items-center pt-2">
                         <div class="flex space-x-3">
@@ -959,7 +959,7 @@
             </div>
             <div class="px-4 py-3 bg-slate-950 border-t border-white/10 flex items-center space-x-2 font-mono text-xs">
                 <span class="accent-text">ahmad@csbs:~$</span>
-                <input id="terminal-input" type="text" placeholder="Type 'help', 'projects', 'education', 'skills', 'resume', 'clear'..." onkeydown="handleTerminalKey(event)" class="w-full bg-transparent text-white focus:outline-none">
+                <input id="terminal-input" aria-label="Terminal command" type="text" placeholder="Type 'help', 'projects', 'education', 'skills', 'resume', 'clear'..." onkeydown="handleTerminalKey(event)" class="w-full bg-transparent text-white focus:outline-none">
             </div>
         </div>
     </div>
@@ -969,7 +969,7 @@
         <div class="glass-panel w-full max-w-lg rounded-2xl accent-border overflow-hidden">
             <div class="p-4 border-b border-white/10 flex items-center space-x-3">
                 <i class="fa-solid fa-magnifying-glass accent-text"></i>
-                <input id="cmd-input" type="text" oninput="filterCommandPalette()" placeholder="Jump to project, section, theme, or action..." class="w-full bg-transparent text-sm font-mono text-white focus:outline-none">
+                <input id="cmd-input" aria-label="Search commands and sections" type="text" oninput="filterCommandPalette()" placeholder="Jump to project, section, theme, or action..." class="w-full bg-transparent text-sm font-mono text-white focus:outline-none">
                 <button onclick="toggleCommandPalette()" class="text-xs font-mono text-slate-400 hover:text-white">ESC</button>
             </div>
             <div id="cmd-list" class="p-2 max-h-72 overflow-y-auto font-mono text-xs space-y-1"></div>
