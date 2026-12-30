@@ -1372,6 +1372,10 @@
             }));
         }
 
+        window.addEventListener('storage', event => {
+            if (event.key === 'ahmad_guestbook_v1' || event.key === null) loadGuestbook();
+        });
+
         window.addGuestbookEntry = function(e) {
             e.preventDefault();
             const nameInput = document.getElementById('gb-name');
@@ -1383,11 +1387,14 @@
                 window.showToast('Missing details', 'Please enter your name and message.');
                 return;
             }
-            let entries = defaultGuestbook.slice();
+            let entries;
             try {
-                const saved = JSON.parse(localStorage.getItem('ahmad_guestbook_v1'));
-                if (Array.isArray(saved) && saved.length) entries = saved;
-            } catch (err) {}
+                entries = JSON.parse(localStorage.getItem('ahmad_guestbook_v1') ?? '[]');
+                if (!Array.isArray(entries)) throw new Error('Invalid guestbook');
+            } catch {
+                window.showToast('Could not read guestbook', 'Your draft is still here. Check browser storage.');
+                return;
+            }
             entries.unshift({ name, msg });
             try {
                 localStorage.setItem('ahmad_guestbook_v1', JSON.stringify(entries.slice(0, 8)));
