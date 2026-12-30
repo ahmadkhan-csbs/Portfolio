@@ -1119,7 +1119,8 @@
             window.playSound('click');
 
             const line = document.createElement('div');
-            line.innerHTML = `<span class="accent-text">ahmad@csbs:~$</span> ${cmd}`;
+            line.innerHTML = `<span class="accent-text">ahmad@csbs:~$</span> `;
+            line.append(cmd);
             out.appendChild(line);
 
             const resp = document.createElement('div');
@@ -1145,7 +1146,7 @@
                 out.innerHTML = '';
                 return;
             } else {
-                resp.innerHTML = `Command not recognized: "${cmd}". Type <span class="accent-text">help</span> for a list of commands.`;
+                resp.textContent = `Command not recognized: "${cmd}". Type help for a list of commands.`;
             }
             out.appendChild(resp);
             out.scrollTop = out.scrollHeight;
