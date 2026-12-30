@@ -921,7 +921,7 @@
                             </button>
                             <button type="button" onclick="sendToWhatsAppReal()" class="px-6 py-3.5 rounded-xl bg-emerald-600 text-white font-extrabold text-xs font-mono hover:bg-emerald-500 transition flex items-center space-x-1.5">
                                 <i class="fa-brands fa-whatsapp text-sm"></i>
-                                <span>WHATSAPP CHAT</span>
+                                <span>SHARE VIA WHATSAPP</span>
                             </button>
                         </div>
                         <div class="flex items-center space-x-3">
@@ -1437,8 +1437,8 @@
         window.sendToWhatsAppReal = function() {
             const name = document.getElementById('contact-name')?.value || 'Visitor';
             const msg = document.getElementById('contact-msg')?.value || 'Hello Ahmad, checked your portfolio and want to connect!';
-            const url = `https://wa.me/919876543210?text=${encodeURIComponent(`Name: ${name}\nMessage: ${msg}`)}`;
-            window.open(url, '_blank');
+            const url = `https://wa.me/?text=${encodeURIComponent(`Name: ${name}\nMessage: ${msg}`)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
             window.playSound('click');
         };
 
