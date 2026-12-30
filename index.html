@@ -965,7 +965,7 @@
     </div>
 
     <!-- COMMAND PALETTE MODAL (Ctrl+K) -->
-    <div id="cmd-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-start justify-center pt-24 p-4 no-print">
+    <div id="cmd-modal" role="dialog" aria-label="Command palette" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-start justify-center pt-24 p-4 no-print">
         <div class="glass-panel w-full max-w-lg rounded-2xl accent-border overflow-hidden">
             <div class="p-4 border-b border-white/10 flex items-center space-x-3">
                 <i class="fa-solid fa-magnifying-glass accent-text"></i>
@@ -1164,26 +1164,47 @@
             { label: '🎨 Switch Theme: Cyber Cyan', action: () => window.setTheme('#00f0ff', 'rgba(0, 240, 255, 0.35)') }
         ];
 
+        let paletteOpener;
         window.toggleCommandPalette = function() {
             const modal = document.getElementById('cmd-modal');
             if (!modal) return;
             modal.classList.toggle('hidden');
             if (!modal.classList.contains('hidden')) {
+                paletteOpener = document.activeElement;
                 const inp = document.getElementById('cmd-input');
                 if (inp) {
                     inp.value = '';
                     inp.focus();
                 }
                 window.renderCommandList('');
+            } else {
+                paletteOpener?.focus();
             }
         };
+
+        document.getElementById('cmd-modal')?.addEventListener('keydown', event => {
+            if (event.isComposing || event.altKey || event.metaKey || event.ctrlKey) return;
+            const items = Array.from(document.querySelectorAll('#cmd-list button'));
+            if (!items.length) return;
+            const fromInput = event.target.id === 'cmd-input';
+            const index = items.indexOf(event.target);
+            if (!fromInput && index < 0) return;
+            if (event.key === 'Enter' && fromInput && !event.repeat) {
+                event.preventDefault();
+                items[0].click();
+            } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                event.preventDefault();
+                const next = event.key === 'ArrowDown' ? index + 1 : (fromInput ? -1 : index - 1);
+                items[(next + items.length) % items.length].focus();
+            }
+        });
 
         window.renderCommandList = function(query) {
             const list = document.getElementById('cmd-list');
             if (!list) return;
             list.innerHTML = '';
             paletteCommands
-                .filter(item => item.label.toLowerCase().includes(query.toLowerCase()))
+                .filter(item => item.label.toLowerCase().includes(query.trim().toLowerCase()))
                 .forEach(item => {
                     const btn = document.createElement('button');
                     btn.className = 'w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200 flex items-center justify-between transition';
@@ -1195,6 +1216,12 @@
                     };
                     list.appendChild(btn);
                 });
+            if (!list.childElementCount) {
+                const empty = document.createElement('p');
+                empty.setAttribute('role', 'status');
+                empty.textContent = 'No matching commands. Try a project name or theme.';
+                list.appendChild(empty);
+            }
         };
 
         window.filterCommandPalette = function() {
@@ -1592,7 +1619,10 @@
             } else if (e.key === 'Escape') {
                 const droneModal = document.getElementById('drone-modal');
                 if (droneModal && !droneModal.classList.contains('hidden')) window.toggleDroneGame();
-                document.getElementById('cmd-modal')?.classList.add('hidden');
+                if (!document.getElementById('cmd-modal')?.classList.contains('hidden')) {
+                    window.toggleCommandPalette();
+                    return;
+                }
                 document.getElementById('terminal-modal')?.classList.add('hidden');
                 document.getElementById('resume-modal')?.classList.add('hidden');
             }
