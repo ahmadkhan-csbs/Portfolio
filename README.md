@@ -8,6 +8,8 @@ A browser-based portfolio for my web apps, AI projects and interactive graphics.
 
 ## Explore
 
+Looking for a first contribution? Open [OpenStart](https://ahmadkhan-csbs.github.io/Open-Source-First-Contribution-Finder/) to browse unassigned issues in [Python](https://ahmadkhan-csbs.github.io/Open-Source-First-Contribution-Finder/?lang=Python) or [JavaScript](https://ahmadkhan-csbs.github.io/Open-Source-First-Contribution-Finder/?lang=JavaScript).
+
 - Press **Ctrl+K** or **⌘K** to jump to a section. Press **Escape** to close the palette.
 - Try the sorting visualizer or fly the drone through targets on the canvas.
 - Open the résumé to print it or save it as a PDF.
