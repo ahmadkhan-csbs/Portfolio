@@ -1404,10 +1404,17 @@
 
         window.handleRealContactSubmit = async function(e) {
             e.preventDefault();
-            const name = document.getElementById('contact-name').value;
-            const email = document.getElementById('contact-email').value;
-            const message = document.getElementById('contact-msg').value;
             const btn = document.getElementById('submit-btn');
+            if (btn?.disabled) return;
+            const fields = ['contact-name', 'contact-email', 'contact-msg'].map(id => document.getElementById(id));
+            const values = fields.map(field => field.value);
+            const [name, email, message] = values.map(value => value.trim());
+            const empty = fields.find(field => !field.value.trim());
+            if (empty) {
+                empty.focus();
+                window.showToast('Missing details', 'Fill in all three fields before sending.');
+                return;
+            }
 
             if (btn) btn.disabled = true;
             window.playSound('click');
@@ -1422,7 +1429,7 @@
                 if (response.ok) {
                     window.playSound('success');
                     window.showToast('Transmission Successful', 'Message delivered to Ahmad Khan successfully!');
-                    e.target.reset();
+                    if (fields.every((field, i) => field.value === values[i])) e.target.reset();
                 } else {
                     throw new Error('Formspree returned status not ok');
                 }
