@@ -711,11 +711,11 @@
                         </div>
                         <h3 class="text-xl font-extrabold text-white font-mono">OpenStart Contribution Finder</h3>
                         <p class="text-slate-400 text-sm mt-2 leading-relaxed">
-                            Smart discovery engine helping developers find beginner-friendly <code class="accent-text">good-first-issue</code> open-source repositories across GitHub filtered by language and activity.
+                            Find unassigned GitHub issues by language, bookmark a shortlist and check whether someone has taken a task before you start.
                         </p>
                     </div>
                     <div class="grid grid-cols-2 gap-3 mt-6 pt-4 border-t border-slate-800">
-                        <a href="https://openstart-pink.vercel.app" target="_blank" rel="noopener noreferrer" onclick="playSound('click')" class="py-2.5 px-3 rounded-xl accent-bg text-black font-bold text-xs font-mono text-center hover:opacity-90 transition">
+                        <a href="https://ahmadkhan-csbs.github.io/Open-Source-First-Contribution-Finder/" target="_blank" rel="noopener noreferrer" onclick="playSound('click')" class="py-2.5 px-3 rounded-xl accent-bg text-black font-bold text-xs font-mono text-center hover:opacity-90 transition">
                             <i class="fa-solid fa-rocket mr-1"></i> LIVE LAUNCH
                         </a>
                         <a href="https://github.com/ahmadkhan-csbs/Open-Source-First-Contribution-Finder" target="_blank" rel="noopener noreferrer" onclick="playSound('click')" class="py-2.5 px-3 rounded-xl glass-panel border border-slate-700 hover:border-white text-white font-bold text-xs font-mono text-center transition">
@@ -1034,7 +1034,7 @@
                     <ul class="mt-2 space-y-2 text-xs text-slate-800 list-disc list-inside">
                         <li><strong>Landslide AI</strong> (<span class="font-mono">landslide-ai-tau.vercel.app</span>): Built a screening dashboard for 53 locations in Northeast India using elevation and rainfall data.</li>
                         <li><strong>Tesla Roadster 3D WebGL Game</strong> (<span class="font-mono">teslaroadster3dgame.vercel.app</span>): Built a 60FPS Three.js 3D stunt simulation featuring SpaceX cold-gas thrusters, vehicle physics, and Autopilot AI mode.</li>
-                        <li><strong>OpenStart Contribution Finder</strong> (<span class="font-mono">openstart-pink.vercel.app</span>): Created an open-source issue discovery platform powered by the GitHub REST API.</li>
+                        <li><strong>OpenStart Contribution Finder</strong> (<a href="https://ahmadkhan-csbs.github.io/Open-Source-First-Contribution-Finder/" class="underline" target="_blank" rel="noopener noreferrer">live issue finder</a>): Created an open-source issue discovery platform powered by the GitHub REST API.</li>
                         <li><strong>AI Titans Social V2</strong> (<span class="font-mono">ai-titans-social-v2.vercel.app</span>): Full-stack social &amp; project networking hub for AI builders.</li>
                         <li><strong>Rev.perakit.ai</strong> (<span class="font-mono">github.com/ahmadkhan-csbs/Rev.perakit.ai</span>): Real-time AI interview copilot with resume context and voice support.</li>
                     </ul>
@@ -1133,7 +1133,7 @@
             } else if (cmd === 'education') {
                 resp.innerHTML = `B.Tech in Computer Science & Business Systems (CSBS) @ Techno Main Salt Lake, Kolkata (Enrolled 2025 – Graduating 2029).`;
             } else if (cmd === 'projects') {
-                resp.innerHTML = `1. Landslide AI (https://landslide-ai-tau.vercel.app)<br>2. Tesla Roadster 3D Game (https://teslaroadster3dgame.vercel.app)<br>3. OpenStart Finder (https://openstart-pink.vercel.app)<br>4. AI Titans Social V2 (https://ai-titans-social-v2.vercel.app)<br>5. Rev.perakit.ai Copilot<br>6. Orbit (https://orbit-lake-nu.vercel.app/)`;
+                resp.innerHTML = `1. Landslide AI (https://landslide-ai-tau.vercel.app)<br>2. Tesla Roadster 3D Game (https://teslaroadster3dgame.vercel.app)<br>3. <a href="https://ahmadkhan-csbs.github.io/Open-Source-First-Contribution-Finder/" class="underline" target="_blank" rel="noopener noreferrer">OpenStart Finder ↗</a><br>4. AI Titans Social V2 (https://ai-titans-social-v2.vercel.app)<br>5. Rev.perakit.ai Copilot<br>6. Orbit (https://orbit-lake-nu.vercel.app/)`;
             } else if (cmd === 'skills') {
                 resp.innerHTML = `Python, React, TypeScript, Three.js/WebGL, Random Forest ML, NASA SRTM Geo-Analysis, C/C++, DSA, Vercel.`;
             } else if (cmd === 'github') {
@@ -1155,7 +1155,7 @@
         const paletteCommands = [
             { label: '🚀 Launch Landslide AI (Live Vercel)', action: () => window.open('https://landslide-ai-tau.vercel.app', '_blank') },
             { label: '🏎️ Play Tesla Roadster 3D Game (Live Vercel)', action: () => window.open('https://teslaroadster3dgame.vercel.app', '_blank') },
-            { label: '🔍 OpenStart First Contribution Finder (Live)', action: () => window.open('https://openstart-pink.vercel.app', '_blank') },
+            { label: '🔍 OpenStart First Contribution Finder (Live)', action: () => window.open('https://ahmadkhan-csbs.github.io/Open-Source-First-Contribution-Finder/', '_blank') },
             { label: '🌐 AI Titans Social V2 (Live Vercel)', action: () => window.open('https://ai-titans-social-v2.vercel.app', '_blank') },
             { label: '🤖 Rev.perakit.ai Interview Copilot (GitHub)', action: () => window.open('https://github.com/ahmadkhan-csbs/Rev.perakit.ai', '_blank') },
             { label: '📄 View / Download ATS Resume (PDF)', action: () => window.openResumeModal() },
