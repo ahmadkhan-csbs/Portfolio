@@ -144,8 +144,8 @@
 
         window.setTheme = window.setTheme || function(c, g) { document.documentElement.style.setProperty('--accent-color', c); };
         window.toggleAudio = window.toggleAudio || function() { window.audioEnabled = !window.audioEnabled; };
-        window.openResumeModal = window.openResumeModal || function() { const m = document.getElementById('resume-modal'); if(m) m.classList.remove('hidden'); };
-        window.closeResumeModal = window.closeResumeModal || function() { const m = document.getElementById('resume-modal'); if(m) m.classList.add('hidden'); };
+        window.openResumeModal = window.openResumeModal || function() { const m = document.getElementById('resume-modal'); if(m) m.showModal(); };
+        window.closeResumeModal = window.closeResumeModal || function() { document.getElementById('resume-modal')?.close(); };
         window.toggleTerminal = window.toggleTerminal || function() { document.getElementById('terminal-modal')?.classList.toggle('hidden'); };
         window.toggleCommandPalette = window.toggleCommandPalette || function() { document.getElementById('cmd-modal')?.classList.toggle('hidden'); };
     </script>
@@ -235,7 +235,19 @@
         }
         .skill-bar-fill { animation: pulseGlow 3s infinite ease-in-out; }
 
+        #resume-modal {
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
+            border: 0;
+            background: transparent;
+            overflow-wrap: anywhere;
+        }
+        #resume-modal::backdrop { background: rgb(0 0 0 / 85%); }
         @media print {
+            #resume-modal { height: auto; overflow: visible; }
+            #resume-modal::backdrop { background: none; }
             body * { visibility: hidden !important; }
             #resume-modal, #resume-printable-area, #resume-printable-area * { visibility: visible !important; }
             #resume-modal { position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; background: #ffffff !important; color: #000000 !important; }
@@ -993,7 +1005,7 @@
     </div>
 
     <!-- ATS-FRIENDLY RESUME MODAL & PRINT/DOWNLOAD -->
-    <div id="resume-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md overflow-y-auto p-4 sm:p-8">
+    <dialog id="resume-modal" aria-label="Ahmad Khan résumé" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md overflow-y-auto p-4 sm:p-8">
         <div class="max-w-3xl mx-auto">
             <div class="flex items-center justify-between mb-4 no-print">
                 <span class="text-xs font-mono text-emerald-400">ATS-READY CURRICULUM VITAE</span>
@@ -1032,11 +1044,11 @@
                 <div>
                     <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-300 pb-1">Production Projects (Live on Vercel &amp; GitHub)</h2>
                     <ul class="mt-2 space-y-2 text-xs text-slate-800 list-disc list-inside">
-                        <li><strong>Landslide AI</strong> (<span class="font-mono">landslide-ai-tau.vercel.app</span>): Built a screening dashboard for 53 locations in Northeast India using elevation and rainfall data.</li>
-                        <li><strong>Tesla Roadster 3D WebGL Game</strong> (<span class="font-mono">teslaroadster3dgame.vercel.app</span>): Built a 60FPS Three.js 3D stunt simulation featuring SpaceX cold-gas thrusters, vehicle physics, and Autopilot AI mode.</li>
+                        <li><strong>Landslide AI</strong> (<a class="font-mono underline" href="https://landslide-ai-tau.vercel.app" target="_blank" rel="noopener noreferrer">landslide-ai-tau.vercel.app</a>): Built a screening dashboard for 53 locations in Northeast India using elevation and rainfall data.</li>
+                        <li><strong>Tesla Roadster 3D WebGL Game</strong> (<a class="font-mono underline" href="https://teslaroadster3dgame.vercel.app" target="_blank" rel="noopener noreferrer">teslaroadster3dgame.vercel.app</a>): Built a 60FPS Three.js 3D stunt simulation featuring SpaceX cold-gas thrusters, vehicle physics, and Autopilot AI mode.</li>
                         <li><strong>OpenStart Contribution Finder</strong> (<a href="https://ahmadkhan-csbs.github.io/Open-Source-First-Contribution-Finder/" class="underline" target="_blank" rel="noopener noreferrer">live issue finder</a>): Created an open-source issue discovery platform powered by the GitHub REST API.</li>
-                        <li><strong>AI Titans Social V2</strong> (<span class="font-mono">ai-titans-social-v2.vercel.app</span>): Full-stack social &amp; project networking hub for AI builders.</li>
-                        <li><strong>Rev.perakit.ai</strong> (<span class="font-mono">github.com/ahmadkhan-csbs/Rev.perakit.ai</span>): Real-time AI interview copilot with resume context and voice support.</li>
+                        <li><strong>AI Titans Social V2</strong> (<a class="font-mono underline" href="https://ai-titans-social-v2.vercel.app" target="_blank" rel="noopener noreferrer">ai-titans-social-v2.vercel.app</a>): Full-stack social &amp; project networking hub for AI builders.</li>
+                        <li><strong>Rev.perakit.ai</strong> (<a class="font-mono underline" href="https://github.com/ahmadkhan-csbs/Rev.perakit.ai" target="_blank" rel="noopener noreferrer">github.com/ahmadkhan-csbs/Rev.perakit.ai</a>): Real-time AI interview copilot with resume context and voice support.</li>
                     </ul>
                 </div>
 
@@ -1050,7 +1062,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <!-- SCRIPT LOGIC -->
     <script>
@@ -1092,11 +1104,10 @@
 
         window.openResumeModal = function() {
             const modal = document.getElementById('resume-modal');
-            if (modal) modal.classList.remove('hidden');
+            if (modal) modal.showModal();
         };
         window.closeResumeModal = function() {
-            const modal = document.getElementById('resume-modal');
-            if (modal) modal.classList.add('hidden');
+            document.getElementById('resume-modal')?.close();
         };
 
         window.toggleTerminal = function() {
@@ -1613,6 +1624,7 @@
         }
 
         window.addEventListener('keydown', (e) => {
+            if (document.getElementById('resume-modal')?.open) return;
             if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
                 e.preventDefault();
                 window.toggleCommandPalette();
@@ -1624,7 +1636,6 @@
                     return;
                 }
                 document.getElementById('terminal-modal')?.classList.add('hidden');
-                document.getElementById('resume-modal')?.classList.add('hidden');
             }
         });
 
