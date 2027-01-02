@@ -24,6 +24,10 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Open <http://127.0.0.1:8000/>. No build step is required.
 
-The HTML, styles and scripts live in [index.html](index.html). Internet access is needed for hosted libraries, fonts and GitHub data. The activity grid is illustrative. The repository list uses the public GitHub API.
+The HTML, styles and scripts live in [index.html](index.html). Internet access is needed for hosted libraries, fonts and GitHub data. The [GitHub section](https://ahmad-portfolio-ten-psi.vercel.app/#github-stats) reads public profile counts, recently pushed projects and merged PRs on each page load. PRs are ordered by last update. Each request times out independently after eight seconds. The page keeps static links when GitHub is unavailable or rate limited. No access token is needed.
+
+Discussion highlights are selected manually and link to individual replies. The full discussion search and contribution calendar open on GitHub.
+
+Run `node tests/scripts.cjs` for syntax checks. With Python Playwright and Chromium installed, run `python tests/activity.py` to check API rendering, fallbacks and résumé printing with local fixtures. Set `CHROMIUM_PATH` for a system Chromium.
 
 Guestbook entries stay in the current browser. The contact form sends messages through Formspree. If you fork this project, replace the form endpoint, account links and personal details before publishing.
